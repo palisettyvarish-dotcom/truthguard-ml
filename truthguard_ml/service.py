@@ -74,14 +74,16 @@ class FactCheckService:
                "headline_evaluable": bool(article_title)}
         if len(split_sentences(claim_text)) >= 2:          # a pasted/selected passage: check its claims one by one
             claims = extract_claims(claim_text, self.max_claims)
-            if claims:
-                return self._report(art, [(c["text"], c["category"], self.v.verify(c["text"], context_url)) for c in claims])
+            return self._report(art, [(c["text"], c["category"], self.v.verify(c["text"], context_url)) for c in claims])
         r = self.v.verify(claim_text, context_url)
         return self._report(art, [(claim_text, "Factual statement", r)])
 
     def analyze(self, payload: dict) -> dict:
         selected = (payload.get("selected_text") or "").strip()
-        body = selected if len(selected) >= 20 else (payload.get("content") or "")
+        title_ = (payload.get("title") or "").strip()
+        content_ = payload.get("content") or ""
+        is_title = selected.lower() == title_.lower()
+        body = selected if (len(selected) >= 20 and not is_title) or (selected and not content_) else content_
         claims = extract_claims(body, self.max_claims)
         if not claims and selected:                      # an explicit selection is checked as written
             claims = [{"claim_id": "c1", "text": selected[:500], "category": "Factual statement"}]

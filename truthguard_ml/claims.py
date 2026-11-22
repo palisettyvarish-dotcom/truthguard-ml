@@ -10,7 +10,7 @@ from .text import clean_text, norm_key
 
 _ABBR = ["Mr.", "Mrs.", "Ms.", "Dr.", "Prof.", "Sr.", "Jr.", "St.", "vs.", "etc.", "U.S.", "U.K.", "Inc.", "Ltd.", "No.", "Gen.", "Sen.", "Rep.", "Gov.", "Lt.", "Col.", "Mt."]
 _SPLIT = re.compile(r'(?<=[.!?])["\u201d\']?\s+(?=["\u201c\']?[A-Z0-9])')
-_FACT_VERBS = re.compile(r"\b(is|are|was|were|has|have|had|said|says|announced|found|reported|increased|decreased|rose|fell|dropped|killed|won|lost|born|died|signed|passed|approved|banned|reached|totall?ed|averaged|doubled|tripled|cut|raised|launched|released|confirmed|showed|shows|estimated|caused|causes|reduced|reduces|costs?|earned|elected|appointed|founded|built|located|ranks?|ranked)\b", re.I)
+_FACT_VERBS = re.compile(r"\b(is|are|was|were|has|have|had|said|says|announced|found|reported|increased|decreased|rose|fell|dropped|killed|won|lost|born|died|signed|passed|approved|banned|reached|totall?ed|averaged|doubled|tripled|cut|raised|launched|released|confirmed|showed|shows|estimated|caused|causes|reduced|reduces|costs?|earned|elected|appointed|founded|built|located|ranks?|ranked|caught|struck|attacked|evacuated|sank|arrested|injured|exploded|seized|damaged|destroyed|collapsed|crashed|detained|blamed|denied|ordered)\b", re.I)
 _OPINION = re.compile(r"\b(i think|i believe|in my opinion|we believe|should|must|ought to|beautiful|amazing|terrible|awful|best|worst|great|horrible|wonderful|disgrace|outrageous|unbelievable)\b", re.I)
 _HEDGE = re.compile(r"\b(may|might|could|perhaps|possibly|allegedly|reportedly|some say|rumou?red)\b", re.I)
 _DEPENDENT_START = re.compile(r"^(he|she|they|it|this|that|these|those|his|her|their|its|however|but|and|also|such)\b", re.I)
@@ -64,7 +64,7 @@ def score_sentence(s: str) -> int:
     return score
 
 
-def extract_claims(text: str, max_claims: int = 10, min_score: int = 3) -> list[dict]:
+def extract_claims(text: str, max_claims: int = 10, min_score: int = 2) -> list[dict]:
     seen, cands = set(), []
     for idx, s in enumerate(split_sentences(text)):
         sc = score_sentence(s)
