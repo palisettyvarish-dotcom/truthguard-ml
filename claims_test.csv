@@ -1,0 +1,61 @@
+claim,label,domain,type
+Canberra is the capital of Australia.,SUPPORTED,geography,true
+The Nile flows through Egypt.,SUPPORTED,geography,true
+The Amazon River flows through Brazil.,SUPPORTED,geography,true
+Mount Everest is the highest mountain above sea level.,SUPPORTED,geography,true
+The French Revolution began in 1789.,SUPPORTED,history,date
+The Berlin Wall fell in 1989.,SUPPORTED,history,date
+Apollo 11 landed humans on the Moon in 1969.,SUPPORTED,history,date
+Water is made of hydrogen and oxygen.,SUPPORTED,science,true
+The chemical symbol for gold is Au.,SUPPORTED,science,true
+Light travels faster than sound.,SUPPORTED,science,true
+Albert Einstein developed the theory of general relativity.,SUPPORTED,science,true
+Spain won the 2010 FIFA World Cup.,SUPPORTED,sports,true
+The Tokyo Olympic Games were held in 2021.,SUPPORTED,sports,date
+Python was created by Guido van Rossum.,SUPPORTED,technology,true
+HTTPS encrypts traffic between a browser and a website using TLS.,SUPPORTED,technology,true
+The World Wide Web was invented by Tim Berners-Lee.,SUPPORTED,technology,true
+Vaccines help the immune system recognize specific pathogens.,SUPPORTED,health,true
+Smoking increases the risk of lung cancer.,SUPPORTED,health,true
+The United Nations was founded in 1945.,SUPPORTED,general,date
+Marie Curie won Nobel Prizes in both Physics and Chemistry.,SUPPORTED,general,compound
+Sydney is the capital of Australia.,REFUTED,geography,false
+The Amazon River flows through Egypt.,REFUTED,geography,false
+Mount Kilimanjaro is located in Peru.,REFUTED,geography,false
+The French Revolution began in 1889.,REFUTED,history,date
+The Berlin Wall fell in 1999.,REFUTED,history,date
+Apollo 11 landed humans on Mars in 1969.,REFUTED,history,false
+Water boils at 50 degrees Celsius at sea level.,REFUTED,science,numeric
+The chemical symbol for gold is Ag.,REFUTED,science,false
+Sound travels faster than light.,REFUTED,science,false
+The Sun orbits the Earth.,REFUTED,science,false
+Brazil won the 2010 FIFA World Cup.,REFUTED,sports,false
+Python was created by Bill Gates.,REFUTED,technology,false
+Plain HTTP encrypts traffic by default.,REFUTED,technology,false
+Antibiotics are effective against viral infections such as the common cold.,REFUTED,health,myth
+Vaccines cause autism.,REFUTED,health,myth
+Humans use only 10 percent of their brains.,REFUTED,health,myth
+The United Nations was founded in 1955.,REFUTED,general,date
+Marie Curie won a Nobel Prize in Literature.,REFUTED,general,false
+The Great Wall of China is visible from the Moon with the naked eye.,REFUTED,general,myth
+Napoleon Bonaparte was born in Spain.,REFUTED,history,false
+My neighbour's cat is named Biscuit.,NOT_ENOUGH_INFO,general,private
+The city of Valdoria is the capital of the Zentari Federation.,NOT_ENOUGH_INFO,geography,invented
+The river Mirel flows through the Kingdom of Aldoran.,NOT_ENOUGH_INFO,geography,invented
+Mount Brenwick is 5412 metres tall.,NOT_ENOUGH_INFO,geography,invented
+The village of Torren Falls has exactly 412 residents.,NOT_ENOUGH_INFO,geography,invented
+The ancient city of Karthuun was destroyed by a flood in 700 BC.,NOT_ENOUGH_INFO,history,invented
+Dr. Elena Marwick discovered a new element in her garage last week.,NOT_ENOUGH_INFO,science,invented
+The Zorbix algorithm reduces encryption time by 40 percent.,NOT_ENOUGH_INFO,technology,invented
+The programming language Quillscript is the most used in Antarctica.,NOT_ENOUGH_INFO,technology,invented
+Nexora Dynamics will release a quantum laptop next March.,NOT_ENOUGH_INFO,technology,future
+The 2038 FIFA World Cup will be won by Brazil.,NOT_ENOUGH_INFO,sports,future
+The 2031 Cricket World Cup will be won by Australia.,NOT_ENOUGH_INFO,sports,future
+The winning lottery numbers next Friday will include 7.,NOT_ENOUGH_INFO,general,future
+Next year's stock market will rise by 12 percent.,NOT_ENOUGH_INFO,current_affairs,future
+The mayor of the town of Elmsworth will resign next month.,NOT_ENOUGH_INFO,current_affairs,future
+A secret meeting between two unnamed ministers last month changed the budget.,NOT_ENOUGH_INFO,current_affairs,rumor
+A new vaccine will eliminate all cancers within five years.,NOT_ENOUGH_INFO,health,future
+The Blue Heron Institute was founded by a retired teacher in 1987.,NOT_ENOUGH_INFO,general,invented
+A student at an unnamed college scored perfect marks in every exam last year.,NOT_ENOUGH_INFO,education,rumor
+The author of the local school newsletter prefers tea to coffee.,NOT_ENOUGH_INFO,education,private
