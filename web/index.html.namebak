@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TruthGuard: Evidence Checker</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b1020;color:#e6e9f2;margin:0;padding:24px}
+main{max-width:820px;margin:auto}
+h1{margin:0 0 4px}.sub{color:#9aa3b8;margin-bottom:20px}
+textarea,input{width:100%;box-sizing:border-box;background:#141a2e;color:#e6e9f2;border:1px solid #2a3350;border-radius:8px;padding:10px;font:inherit;margin-bottom:10px}
+textarea{min-height:170px}
+button{background:#3b5bfd;color:#fff;border:0;border-radius:8px;padding:10px 18px;font:inherit;cursor:pointer}
+button:disabled{opacity:.5}
+.card{background:#141a2e;border:1px solid #2a3350;border-radius:10px;padding:14px;margin-top:14px}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.SUPPORTED{background:#134e2f;color:#7ee2a8}.REFUTED{background:#5a1a24;color:#ff8f9f}
+.NOT_ENOUGH_INFO{background:#363d52;color:#c3cadb}.CONFLICT{background:#5a4a14;color:#ffd666}
+a{color:#7aa2ff}.snip{color:#9aa3b8;font-size:14px;margin:4px 0 10px}.muted{color:#9aa3b8;font-size:13px}
+</style></head><body><main>
+<h1>TruthGuard</h1>
+<div class="sub">Paste an article or a single claim. Every verdict comes with its evidence. This is automated evidence matching, not a final judgment.</div>
+<input id="title" placeholder="Headline (optional)">
+<textarea id="text" placeholder="Paste article text or one factual claim..."></textarea>
+<button id="go">Check claims</button> <span id="status" class="muted"></span>
+<div id="out"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u||"")?esc(u):"";
+function ev(list,label){
+  if(!list||!list.length)return "";
+  return "<div class='muted'><b>"+label+"</b></div>"+list.map(e=>
+    "<div class='snip'>"+esc(e.source_name)+(safeUrl(e.source_url)?" - <a target='_blank' rel='noopener' href='"+safeUrl(e.source_url)+"'>open</a>":"")+
+    "<br>"+esc(e.snippet)+"</div>").join("");
+}
+$("go").onclick=async()=>{
+  const text=$("text").value.trim();
+  if(text.length<20){$("status").textContent="Please paste at least a sentence.";return;}
+  $("go").disabled=true;$("status").textContent="Checking... this can take up to a minute.";$("out").innerHTML="";
+  try{
+    const r=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({content:text,title:$("title").value.trim(),url:""})});
+    if(!r.ok)throw new Error("Server returned "+r.status);
+    const d=await r.json();
+    let h="<div class='card'><b>"+esc(d.overall_evidence_assessment)+"</b><div class='muted'>"+esc(d.assessment_summary)+"</div></div>";
+    (d.claims||[]).forEach(c=>{
+      const k=c.conflicting_evidence?"CONFLICT":c.verdict;
+      h+="<div class='card'><span class='badge "+esc(k)+"'>"+esc(c.classification)+"</span> <span class='muted'>"+esc(c.category)+"</span>"+
+         "<p>"+esc(c.claim_text)+"</p><div class='muted'>"+esc(c.explanation)+"</div>"+
+         (c.missing_context?"<div class='muted'><i>"+esc(c.missing_context)+"</i></div>":"")+
+         ev(c.supporting_evidence,"Supporting evidence")+ev(c.contradicting_evidence,"Contradicting evidence")+"</div>";
+    });
+    const l=(d.limitations||[]).map(x=>"<li>"+esc(x)+"</li>").join("");
+    h+="<div class='card muted'><b>Limitations</b><ul>"+l+"</ul></div>";
+    $("out").innerHTML=h;$("status").textContent="";
+  }catch(e){$("status").textContent="Error: "+e.message;}
+  $("go").disabled=false;
+};
+</script></main></body></html>

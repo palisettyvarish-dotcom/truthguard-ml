@@ -208,7 +208,14 @@ class Verifier:
         sup = self._unique([e for e in items if e.p_support >= c.show_threshold], lambda e: e.p_support)[:3]
         ref = self._unique([e for e in items if e.p_refute >= c.show_threshold], lambda e: e.p_refute)[:3]
         neutral = sum(1 for e in items if e.p_support < c.show_threshold and e.p_refute < c.show_threshold)
-        conflict = bool(strong_s and strong_r)
+        _k = lambda e: (e.source_url or e.source_name)
+        ns, nr = len({_k(e) for e in strong_s}), len({_k(e) for e in strong_r})
+        conflict = bool(strong_s and strong_r) and abs(ns - nr) < 2   # near-tie = real conflict
+        if strong_s and strong_r and not conflict:                    # clear majority of distinct sources wins
+            if ns > nr:
+                strong_r = []
+            else:
+                strong_s = []
         weak_refute = False
         if conflict or not (strong_s or strong_r):
             verdict, win = NEI, []

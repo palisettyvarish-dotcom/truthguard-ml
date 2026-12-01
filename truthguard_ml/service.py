@@ -50,7 +50,7 @@ def claim_json(r: ClaimResult, claim_id: str = "c1", category: str = "Factual st
 class FactCheckService:
     def __init__(self, verifier: Verifier, max_claims: int = 8, engine_name: Optional[str] = None):
         self.v, self.max_claims = verifier, max_claims
-        self.engine = engine_name or f"TruthGuard Evidence Engine ({verifier.model_name})"
+        self.engine = engine_name or f"Study Helper Evidence Engine ({verifier.model_name})"
 
     # ----------------------------------------------------------- endpoints
     def health(self) -> dict:
