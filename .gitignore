@@ -38,3 +38,9 @@ baseline_repro/
 *.prefix
 *.prefix2
 *.namebak
+eval_cache/
+*.prefix*
+*.namebak
+*.pregemini
+baseline_repro/
+baseline_nli_before_patch/
