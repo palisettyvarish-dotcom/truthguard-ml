@@ -28,3 +28,8 @@ data/raw/
 *.backup
 *.bak
 *backup*
+baseline_nli_before_patch/
+baseline_repro/
+*.prefix
+*.prefix2
+*.namebak

@@ -1,0 +1,725 @@
+{
+  "meta": {
+    "generated": "2026-12-01 13:26:19",
+    "caveats": [
+      "Only datasets with real evidence text are evaluated (VitaminC, SciFact; FEVER once the Wikipedia dump is added); LIAR is excluded.",
+      "Each dataset's labels are relative to different things, so read the per-dataset rows, not just the pooled score.",
+      "Models trained on FEVER or VitaminC are not held-out on those datasets.",
+      "Pairs use gold evidence, so this measures the verifier alone, not retrieval."
+    ],
+    "max_per_dataset": 500,
+    "models": [
+      "cross-encoder/nli-deberta-v3-base",
+      "cross-encoder/nli-roberta-base",
+      "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+    ]
+  },
+  "selected_on_validation": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "validation": {
+    "cross-encoder/nli-deberta-v3-base": {
+      "overall": {
+        "n": 691,
+        "accuracy": 0.5586107091172214,
+        "macro_f1": 0.5606267671966493,
+        "macro_precision": 0.621089973126804,
+        "macro_recall": 0.6013550194262549,
+        "macro_over": [
+          "SUPPORTED",
+          "REFUTED",
+          "NOT_ENOUGH_INFO"
+        ],
+        "per_class": {
+          "SUPPORTED": {
+            "precision": 0.7889447236180904,
+            "recall": 0.4743202416918429,
+            "f1": 0.5924528301886792,
+            "support": 331
+          },
+          "REFUTED": {
+            "precision": 0.7604790419161677,
+            "recall": 0.5570175438596491,
+            "f1": 0.6430379746835443,
+            "support": 228
+          },
+          "NOT_ENOUGH_INFO": {
+            "precision": 0.31384615384615383,
+            "recall": 0.7727272727272727,
+            "f1": 0.44638949671772427,
+            "support": 132
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "SUPPORTED",
+            "REFUTED",
+            "NOT_ENOUGH_INFO"
+          ],
+          "rows_are": "true",
+          "matrix": [
+            [
+              157,
+              20,
+              154
+            ],
+            [
+              32,
+              127,
+              69
+            ],
+            [
+              10,
+              20,
+              102
+            ]
+          ]
+        }
+      },
+      "by_dataset": {
+        "scifact": {
+          "n": 191,
+          "accuracy": 0.5130890052356021,
+          "macro_f1": 0.5156178972660562,
+          "macro_precision": 0.6494653685530688,
+          "macro_recall": 0.5765543071161049,
+          "macro_over": [
+            "SUPPORTED",
+            "REFUTED",
+            "NOT_ENOUGH_INFO"
+          ],
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.8275862068965517,
+              "recall": 0.2696629213483146,
+              "f1": 0.4067796610169492,
+              "support": 89
+            },
+            "REFUTED": {
+              "precision": 0.7428571428571429,
+              "recall": 0.5,
+              "f1": 0.5977011494252874,
+              "support": 52
+            },
+            "NOT_ENOUGH_INFO": {
+              "precision": 0.3779527559055118,
+              "recall": 0.96,
+              "f1": 0.5423728813559322,
+              "support": 50
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SUPPORTED",
+              "REFUTED",
+              "NOT_ENOUGH_INFO"
+            ],
+            "rows_are": "true",
+            "matrix": [
+              [
+                24,
+                8,
+                57
+              ],
+              [
+                4,
+                26,
+                22
+              ],
+              [
+                1,
+                1,
+                48
+              ]
+            ]
+          }
+        },
+        "vitaminc": {
+          "n": 500,
+          "accuracy": 0.576,
+          "macro_f1": 0.5623965031732022,
+          "macro_precision": 0.6067439096850861,
+          "macro_recall": 0.5939956661963314,
+          "macro_over": [
+            "SUPPORTED",
+            "REFUTED",
+            "NOT_ENOUGH_INFO"
+          ],
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.7823529411764706,
+              "recall": 0.5495867768595041,
+              "f1": 0.6456310679611651,
+              "support": 242
+            },
+            "REFUTED": {
+              "precision": 0.7651515151515151,
+              "recall": 0.5738636363636364,
+              "f1": 0.6558441558441559,
+              "support": 176
+            },
+            "NOT_ENOUGH_INFO": {
+              "precision": 0.2727272727272727,
+              "recall": 0.6585365853658537,
+              "f1": 0.38571428571428573,
+              "support": 82
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SUPPORTED",
+              "REFUTED",
+              "NOT_ENOUGH_INFO"
+            ],
+            "rows_are": "true",
+            "matrix": [
+              [
+                133,
+                12,
+                97
+              ],
+              [
+                28,
+                101,
+                47
+              ],
+              [
+                9,
+                19,
+                54
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "cross-encoder/nli-roberta-base": {
+      "overall": {
+        "n": 691,
+        "accuracy": 0.5253256150506512,
+        "macro_f1": 0.5296461415301009,
+        "macro_precision": 0.6009659049164388,
+        "macro_recall": 0.5815360634489272,
+        "macro_over": [
+          "SUPPORTED",
+          "REFUTED",
+          "NOT_ENOUGH_INFO"
+        ],
+        "per_class": {
+          "SUPPORTED": {
+            "precision": 0.7906976744186046,
+            "recall": 0.4108761329305136,
+            "f1": 0.5407554671968191,
+            "support": 331
+          },
+          "REFUTED": {
+            "precision": 0.7076023391812866,
+            "recall": 0.5307017543859649,
+            "f1": 0.606516290726817,
+            "support": 228
+          },
+          "NOT_ENOUGH_INFO": {
+            "precision": 0.3045977011494253,
+            "recall": 0.803030303030303,
+            "f1": 0.44166666666666665,
+            "support": 132
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "SUPPORTED",
+            "REFUTED",
+            "NOT_ENOUGH_INFO"
+          ],
+          "rows_are": "true",
+          "matrix": [
+            [
+              136,
+              31,
+              164
+            ],
+            [
+              29,
+              121,
+              78
+            ],
+            [
+              7,
+              19,
+              106
+            ]
+          ]
+        }
+      },
+      "by_dataset": {
+        "scifact": {
+          "n": 191,
+          "accuracy": 0.43455497382198954,
+          "macro_f1": 0.42671705860395664,
+          "macro_precision": 0.5773015873015873,
+          "macro_recall": 0.4958772687986171,
+          "macro_over": [
+            "SUPPORTED",
+            "REFUTED",
+            "NOT_ENOUGH_INFO"
+          ],
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.72,
+              "recall": 0.20224719101123595,
+              "f1": 0.3157894736842105,
+              "support": 89
+            },
+            "REFUTED": {
+              "precision": 0.6785714285714286,
+              "recall": 0.36538461538461536,
+              "f1": 0.475,
+              "support": 52
+            },
+            "NOT_ENOUGH_INFO": {
+              "precision": 0.3333333333333333,
+              "recall": 0.92,
+              "f1": 0.48936170212765956,
+              "support": 50
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SUPPORTED",
+              "REFUTED",
+              "NOT_ENOUGH_INFO"
+            ],
+            "rows_are": "true",
+            "matrix": [
+              [
+                18,
+                8,
+                63
+              ],
+              [
+                4,
+                19,
+                29
+              ],
+              [
+                3,
+                1,
+                46
+              ]
+            ]
+          }
+        },
+        "vitaminc": {
+          "n": 500,
+          "accuracy": 0.56,
+          "macro_f1": 0.5523803804462397,
+          "macro_precision": 0.6005740291454577,
+          "macro_recall": 0.5996186924679164,
+          "macro_over": [
+            "SUPPORTED",
+            "REFUTED",
+            "NOT_ENOUGH_INFO"
+          ],
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.8027210884353742,
+              "recall": 0.48760330578512395,
+              "f1": 0.6066838046272494,
+              "support": 242
+            },
+            "REFUTED": {
+              "precision": 0.7132867132867133,
+              "recall": 0.5795454545454546,
+              "f1": 0.6394984326018809,
+              "support": 176
+            },
+            "NOT_ENOUGH_INFO": {
+              "precision": 0.2857142857142857,
+              "recall": 0.7317073170731707,
+              "f1": 0.410958904109589,
+              "support": 82
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SUPPORTED",
+              "REFUTED",
+              "NOT_ENOUGH_INFO"
+            ],
+            "rows_are": "true",
+            "matrix": [
+              [
+                118,
+                23,
+                101
+              ],
+              [
+                25,
+                102,
+                49
+              ],
+              [
+                4,
+                18,
+                60
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli": {
+      "overall": {
+        "n": 691,
+        "accuracy": 0.6266280752532561,
+        "macro_f1": 0.6179561960313374,
+        "macro_precision": 0.6537661412229451,
+        "macro_recall": 0.6424549196850039,
+        "macro_over": [
+          "SUPPORTED",
+          "REFUTED",
+          "NOT_ENOUGH_INFO"
+        ],
+        "per_class": {
+          "SUPPORTED": {
+            "precision": 0.7991967871485943,
+            "recall": 0.6012084592145015,
+            "f1": 0.6862068965517242,
+            "support": 331
+          },
+          "REFUTED": {
+            "precision": 0.813953488372093,
+            "recall": 0.6140350877192983,
+            "f1": 0.7,
+            "support": 228
+          },
+          "NOT_ENOUGH_INFO": {
+            "precision": 0.34814814814814815,
+            "recall": 0.7121212121212122,
+            "f1": 0.46766169154228854,
+            "support": 132
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "SUPPORTED",
+            "REFUTED",
+            "NOT_ENOUGH_INFO"
+          ],
+          "rows_are": "true",
+          "matrix": [
+            [
+              199,
+              18,
+              114
+            ],
+            [
+              26,
+              140,
+              62
+            ],
+            [
+              24,
+              14,
+              94
+            ]
+          ]
+        }
+      },
+      "by_dataset": {
+        "scifact": {
+          "n": 191,
+          "accuracy": 0.44502617801047123,
+          "macro_f1": 0.455293987095956,
+          "macro_precision": 0.5304378202142525,
+          "macro_recall": 0.4845577643330452,
+          "macro_over": [
+            "SUPPORTED",
+            "REFUTED",
+            "NOT_ENOUGH_INFO"
+          ],
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.65,
+              "recall": 0.29213483146067415,
+              "f1": 0.40310077519379844,
+              "support": 89
+            },
+            "REFUTED": {
+              "precision": 0.631578947368421,
+              "recall": 0.46153846153846156,
+              "f1": 0.5333333333333333,
+              "support": 52
+            },
+            "NOT_ENOUGH_INFO": {
+              "precision": 0.30973451327433627,
+              "recall": 0.7,
+              "f1": 0.4294478527607362,
+              "support": 50
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SUPPORTED",
+              "REFUTED",
+              "NOT_ENOUGH_INFO"
+            ],
+            "rows_are": "true",
+            "matrix": [
+              [
+                26,
+                10,
+                53
+              ],
+              [
+                3,
+                24,
+                25
+              ],
+              [
+                11,
+                4,
+                35
+              ]
+            ]
+          }
+        },
+        "vitaminc": {
+          "n": 500,
+          "accuracy": 0.696,
+          "macro_f1": 0.6697649938744323,
+          "macro_precision": 0.6897396721024142,
+          "macro_recall": 0.6978263790902371,
+          "macro_over": [
+            "SUPPORTED",
+            "REFUTED",
+            "NOT_ENOUGH_INFO"
+          ],
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.8277511961722488,
+              "recall": 0.7148760330578512,
+              "f1": 0.7671840354767184,
+              "support": 242
+            },
+            "REFUTED": {
+              "precision": 0.8656716417910447,
+              "recall": 0.6590909090909091,
+              "f1": 0.7483870967741936,
+              "support": 176
+            },
+            "NOT_ENOUGH_INFO": {
+              "precision": 0.37579617834394907,
+              "recall": 0.7195121951219512,
+              "f1": 0.49372384937238495,
+              "support": 82
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SUPPORTED",
+              "REFUTED",
+              "NOT_ENOUGH_INFO"
+            ],
+            "rows_are": "true",
+            "matrix": [
+              [
+                173,
+                8,
+                61
+              ],
+              [
+                23,
+                116,
+                37
+              ],
+              [
+                13,
+                10,
+                59
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  "test": {
+    "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli": {
+      "overall": {
+        "n": 672,
+        "accuracy": 0.6339285714285714,
+        "macro_f1": 0.6190676477979299,
+        "macro_precision": 0.6781295319201456,
+        "macro_recall": 0.6700013797801838,
+        "macro_over": [
+          "SUPPORTED",
+          "REFUTED",
+          "NOT_ENOUGH_INFO"
+        ],
+        "per_class": {
+          "SUPPORTED": {
+            "precision": 0.9230769230769231,
+            "recall": 0.5779036827195467,
+            "f1": 0.710801393728223,
+            "support": 353
+          },
+          "REFUTED": {
+            "precision": 0.8333333333333334,
+            "recall": 0.6621004566210046,
+            "f1": 0.7379134860050891,
+            "support": 219
+          },
+          "NOT_ENOUGH_INFO": {
+            "precision": 0.2779783393501805,
+            "recall": 0.77,
+            "f1": 0.40848806366047746,
+            "support": 100
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "SUPPORTED",
+            "REFUTED",
+            "NOT_ENOUGH_INFO"
+          ],
+          "rows_are": "true",
+          "matrix": [
+            [
+              204,
+              13,
+              136
+            ],
+            [
+              10,
+              145,
+              64
+            ],
+            [
+              7,
+              16,
+              77
+            ]
+          ]
+        }
+      },
+      "by_dataset": {
+        "scifact": {
+          "n": 172,
+          "accuracy": 0.42441860465116277,
+          "macro_f1": 0.44683540082699746,
+          "macro_precision": 0.6186496544391281,
+          "macro_recall": 0.5097526994078718,
+          "macro_over": [
+            "SUPPORTED",
+            "REFUTED",
+            "NOT_ENOUGH_INFO"
+          ],
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.84,
+              "recall": 0.2413793103448276,
+              "f1": 0.375,
+              "support": 87
+            },
+            "REFUTED": {
+              "precision": 0.7878787878787878,
+              "recall": 0.5,
+              "f1": 0.611764705882353,
+              "support": 52
+            },
+            "NOT_ENOUGH_INFO": {
+              "precision": 0.22807017543859648,
+              "recall": 0.7878787878787878,
+              "f1": 0.35374149659863946,
+              "support": 33
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SUPPORTED",
+              "REFUTED",
+              "NOT_ENOUGH_INFO"
+            ],
+            "rows_are": "true",
+            "matrix": [
+              [
+                21,
+                4,
+                62
+              ],
+              [
+                0,
+                26,
+                26
+              ],
+              [
+                4,
+                3,
+                26
+              ]
+            ]
+          }
+        },
+        "vitaminc": {
+          "n": 500,
+          "accuracy": 0.706,
+          "macro_f1": 0.6694711086015435,
+          "macro_precision": 0.6968428453920836,
+          "macro_recall": 0.7205796016540592,
+          "macro_over": [
+            "SUPPORTED",
+            "REFUTED",
+            "NOT_ENOUGH_INFO"
+          ],
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.9336734693877551,
+              "recall": 0.6879699248120301,
+              "f1": 0.7922077922077922,
+              "support": 266
+            },
+            "REFUTED": {
+              "precision": 0.8439716312056738,
+              "recall": 0.7125748502994012,
+              "f1": 0.7727272727272727,
+              "support": 167
+            },
+            "NOT_ENOUGH_INFO": {
+              "precision": 0.3128834355828221,
+              "recall": 0.7611940298507462,
+              "f1": 0.4434782608695652,
+              "support": 67
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SUPPORTED",
+              "REFUTED",
+              "NOT_ENOUGH_INFO"
+            ],
+            "rows_are": "true",
+            "matrix": [
+              [
+                183,
+                9,
+                74
+              ],
+              [
+                10,
+                119,
+                38
+              ],
+              [
+                3,
+                13,
+                51
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  "errors": {},
+  "n_validation": 691,
+  "n_test": 672
+}
