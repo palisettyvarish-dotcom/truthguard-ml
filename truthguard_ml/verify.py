@@ -84,7 +84,10 @@ def topic_relevant(claim: str, evidence: str) -> bool:
             "electorate", "electorates", "citizen", "citizens"
         })
 
-    return bool(topic_words & evidence_words)
+    if len(topic_words) < 3:
+        return bool(topic_words & evidence_words)   # short claims: keep the old rule
+    hit = len(topic_words & evidence_words)
+    return hit >= 2 and hit / min(len(topic_words), 5) >= 0.4
 
 def _title_from(page_key: Optional[str], url: Optional[str]) -> Optional[str]:
     if page_key and ":" in page_key:
